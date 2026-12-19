@@ -4,7 +4,10 @@
 (define-public %emacs-packages
   '("emacs"
 
-    "emacs-magit"
+    "emacs-magit" ; TODO do I still need this?
+    ;; stacked git (https://stacked-git.github.io/guides/tutorial/)
+    "emacs-magit-stgit"
+
     "emacs-guix"
     "emacs-envrc"
     "emacs-editorconfig"
@@ -31,6 +34,7 @@
     "emacs-web-mode"
     "emacs-lispy"
     "emacs-paredit"
+    "emacs-combobulate"
 
     ;; Inspector for emacs lisp
     "emacs-inspector"
