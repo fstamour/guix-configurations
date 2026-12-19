@@ -84,6 +84,7 @@
     "vlc"
 
     "simplescreenrecorder"
+    ;; TODO "cheese" and maybe "gnome-video-effects"
 
     "x11vnc"
     ;; Remote access to individual applications or full desktops
@@ -103,6 +104,7 @@
     "arandr"
     "xdotool"
     "xset" ;; for "xset -dpms", to disable shutting down the screen automatically
+    "xterm"
 
     ;; PDF viewers
     "mupdf"
