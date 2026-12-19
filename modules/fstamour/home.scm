@@ -241,28 +241,6 @@
     ;; "picolisp" ,lisp:picolisp
     ))
 
-(define %ocaml
-  (list
-   "ocaml"
-   ;; "ocamlformat"
-   ;; ;; better top-level/repl
-   ;; "ocaml-utop"
-   ;; ;; build tool
-   ;; "dune"
-   ;; "ocaml-lsp-server"
-   ;; "ocaml-odoc"
-
-   "ocaml-findlib"
-
-   ;; at least "as" is used to build
-   "gcc-toolchain"
-
-   "emacs-tuareg"
-   ;; for completion
-   "ocaml-merlin"
-   ;; not in guix yet: neocaml, emacs-ocaml-eglot
-   ))
-
 (define %rust
   (list
    "rust-analyzer"))
@@ -390,8 +368,6 @@
      %golang
      %prolog
      %formal-methods
-     %ocaml
-
      ;; Others...
      (list
       ;; This one is needed on my ubuntu host, because the
