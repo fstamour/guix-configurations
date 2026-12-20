@@ -238,57 +238,63 @@ KERNEL==\"hidraw*\", KERNELS==\"*054C:09CC*\", MODE=\"0666\"
 
 (define-public %hosts/nu
   (operating-system
-    (host-name "nu")
-    (locale "en_CA.utf8")
-    (timezone "America/New_York")
-    (keyboard-layout %keyboard-layout)
-    (name-service-switch %mdns-host-lookup-nss)
+   (host-name "nu")
+   (locale "en_CA.utf8")
+   (timezone "America/New_York")
+   (keyboard-layout %keyboard-layout)
+   (name-service-switch %mdns-host-lookup-nss)
 
-    (kernel linux)
-    (initrd microcode-initrd)
-    (firmware (list linux-firmware
-                    amdgpu-firmware))
+   (kernel linux)
+   (initrd microcode-initrd)
+   (firmware (list linux-firmware
+                   amdgpu-firmware))
 
-    (users (cons* %users/fstamour %base-user-accounts))
-    (packages (append
-               (specifications->packages '("xf86-video-amdgpu"))
-               %packages
-               %base-packages))
+   (users (cons* %users/fstamour %base-user-accounts))
+   (packages (append
+              (specifications->packages '("xf86-video-amdgpu"))
+              %packages
+              %base-packages))
 
-    (services (append
-               (list
-                %sddm                                ; instead of gdm
-                %postgres-service
-                %postgres-roles
-                %cuirass-service
-                %qemu-binfmt-service)
-               %services
-               %fstamour/desktop-services))
-    (bootloader (bootloader-configuration
-                  (bootloader grub-efi-removable-bootloader)
-                  (targets (list "/boot/efi"))
-                  (keyboard-layout %keyboard-layout)))
-    (swap-devices (list (swap-space
-                          (target (uuid
-                                   "5cc04005-8263-4bc7-9532-1d5180cf9dc1")))))
-    (file-systems (cons* (file-system
-                           (mount-point "/boot/efi")
-                           (device (uuid "9EB9-A785"
-                                         'fat32))
-                           (type "vfat"))
-                         (file-system
-                           (mount-point "/")
-                           (device (uuid
-                                    "8f881dd3-b8e4-477f-9c56-e41c1d1d0eea"
-                                    'ext4))
-                           (type "ext4"))
-                         (file-system
-                           (mount-point "/home/fstamour/data")
-                           (device (uuid
-                                    "5f17883e-732e-4e86-b3d9-2fc7b3c96600"
-                                    'btrfs))
-                           (type "btrfs"))
-                         %base-file-systems))))
+   (services (append
+              (list
+               %sddm                    ; instead of gdm
+               %postgres-service
+               %postgres-roles
+               %cuirass-service
+               %qemu-binfmt-service)
+              %services
+              %fstamour/desktop-services))
+   (bootloader (bootloader-configuration
+                (bootloader grub-efi-removable-bootloader)
+                (targets (list "/boot/efi"))
+                (keyboard-layout %keyboard-layout)))
+   (swap-devices (list (swap-space
+                        (target (uuid
+                                 "5cc04005-8263-4bc7-9532-1d5180cf9dc1")))))
+   (file-systems (cons* (file-system
+                         (mount-point "/boot/efi")
+                         (device (uuid "9EB9-A785"
+                                       'fat32))
+                         (type "vfat"))
+                        (file-system
+                         (mount-point "/")
+                         (device (uuid
+                                  "8f881dd3-b8e4-477f-9c56-e41c1d1d0eea"
+                                  'ext4))
+                         (type "ext4"))
+                        (file-system
+                         (mount-point "/home/fstamour/data")
+                         (device (uuid
+                                  "5f17883e-732e-4e86-b3d9-2fc7b3c96600"
+                                  'btrfs))
+                         (type "btrfs"))
+                        (file-system
+                         (mount-point "/home/fstamour/backups")
+                         (device (uuid
+                                  "9f027e7c-eac2-4a01-80ad-c0f219bae445"
+                                  'btrfs))
+                         (type "btrfs"))
+                        %base-file-systems))))
 
 
 (define-public %hosts/phi
