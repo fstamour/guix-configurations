@@ -38,6 +38,7 @@
    (not (host-nu?))
    (not (host-phi?))))
 
+;; TODO do not source stuff if GUIX_PROFILE_SOURCED is set
 (define %profile
   (simple-service 'profile-extra
                   home-shell-profile-service-type
@@ -47,6 +48,19 @@
 (define %extra-paths
   (map (lambda (dir) (string-append "$HOME/" dir))
        '("bin" "go/bin" ".local/bin")))
+
+;; TODO there's now a home-fish service...
+;; TODO and home-znc (irc bouncer)
+;; TODO? home-run-on-change 👀
+;; TODO home-restic-backup
+;; TODO home-kodi
+;; TODO home-symlink-manager
+;; pipewire
+
+;; msmtp
+;; home-dbus
+;; home-beets
+
 
 (define %environment-variables
   (simple-service 'some-useful-env-vars-service
