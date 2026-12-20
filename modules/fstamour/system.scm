@@ -330,7 +330,9 @@ KERNEL==\"hidraw*\", KERNELS==\"*054C:09CC*\", MODE=\"0666\"
                ;; validate that the file `brightness` was editable by
                ;; the group "video".
                (udev-rules-service 'backlight %backlight-udev-rule)
-               (udev-rules-service 'backlight acpilight #:groups '("video")))
+               (udev-rules-service 'backlight acpilight #:groups '("video"))
+               ;; TODO try this instead: (udev-rules-service 'light light)
+               )
               %services
               %fstamour/desktop-services))
 
