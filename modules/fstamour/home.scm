@@ -129,6 +129,7 @@
     "entr"
     "eza"
     "fd"
+    "fdupes"
     "ffmpeg"
     "file"
     "fzf"
