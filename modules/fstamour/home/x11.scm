@@ -53,8 +53,6 @@
 
     "xauth"  ; used by ssh for setting up xauthority when forwarding X
 
-    "vscodium"
-
     "keepassxc"
     "rofi"
     "flameshot"
@@ -132,9 +130,6 @@
 
     "font-google-noto"
     "font-google-noto-emoji"
-
-    "font-awesome"
-    "font-awesome-nonfree"
 
     "fontmanager"           ; note: the binary is named "font-manager"
     )))

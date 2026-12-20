@@ -10,7 +10,7 @@
 
     "emacs-guix"
     "emacs-envrc"
-    "emacs-editorconfig"
+    ;; "emacs-editorconfig" ; not in guix anymore :(
 
     ;; workaround: use straight to try out some packages without
     ;; packaging them with guix
@@ -60,6 +60,7 @@
     "emacs-org-download"
     "emacs-org-roam"
     ;; "emacs-org-hugo" ; not in guix
+    ;; "emacs-poporg" ; not in guix
     "emacs-htmlize"   ; for syntax-highlight when exporting/publishing
 
     "emacs-howm" ;; note-taking tool for Emacs
