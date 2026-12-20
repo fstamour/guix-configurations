@@ -406,7 +406,23 @@
       "graphviz"
       "gnuplot"
 
-      "shellcheck")))))
+      "shellcheck"
+
+
+      ;; latex
+      ;; "texlive" ; contains everything, it's huuuuuuge
+      ;;
+      ;; 455/458: gnu: Deprecate texlive-base in favor of texlive-scheme-basic.
+      ;; https://lists.gnu.org/archive/html/guix-commits/2023-06/msg02331.html
+      ;; "texlive-base"
+      ;;
+      ;; minmal packages to be able to display equations in org-mode
+      ;; (using =C-c C-x C-l=)
+      "texlive-scheme-basic"
+      "texlive-dvipng"
+      "texlive-latex"
+      "texlive-ulem"
+      )))))
 
 
 ;; TODO maybe heroic and steam; although I use flatpak for these atm
