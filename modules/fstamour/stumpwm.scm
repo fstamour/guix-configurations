@@ -9,7 +9,7 @@
   #:use-module (gnu packages)
   #:use-module (gnu packages lisp-check)
   #:use-module (gnu packages lisp-xyz)
-  #:use-module ((gnu packages wm) #:select (stumpwm))
+  #:use-module ((gnu packages window-management) #:select (stumpwm))
   #:use-module ((ice-9 format) #:select (format)))
 
 ;; TODO stumpwm's version.lisp needs to be patched because it saves

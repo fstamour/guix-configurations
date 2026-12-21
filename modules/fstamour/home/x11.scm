@@ -10,7 +10,7 @@
                           home-unclutter-configuration
                           home-x11-service-type))
   #:use-module (gnu packages fonts)
-  #:use-module ((gnu packages wm)
+  #:use-module ((gnu packages window-management)
                 #:select (dunst))
   #:use-module (guix gexp))
 
