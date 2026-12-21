@@ -181,6 +181,7 @@
     "recutils"
     "ranger"                            ; file manager
     "mc"                                ; file manager
+    "rsync"
     "socat"                             ; socket cat
     "stow"                              ; symlink farm
     "strace"
